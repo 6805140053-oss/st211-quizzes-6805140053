@@ -1,0 +1,11 @@
+  cd ~/testcase-lab 
+cat > test_bank.py << 'PY'
+form bank import BankAccount
+
+def test_deposit_increases_balance():
+  account = BankAccount (balance=100)
+  new_balance = account.deposit(50)
+  assert new_balance == 150
+
+PY
+pytest test_bank.py -v
